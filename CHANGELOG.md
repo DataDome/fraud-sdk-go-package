@@ -1,9 +1,12 @@
 # DataDome Fraud SDK Go
 
+## v2.2.1 (2026-12-07)
+
+- Allow any combination of `eventId`, `account`, and `userId` in the feedback payload. At least one of them is required
+
 ## v2.2.0 (2026-12-04)
 
 - Add the optional `phone` field of the user in password update events
-- Allow any combination of `eventId`, `account`, and `userId` in the feedback payload. At least one of them is required
 
 ## v2.1.0 (2026-10-02)
 

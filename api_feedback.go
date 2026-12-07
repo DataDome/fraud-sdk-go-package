@@ -25,6 +25,9 @@ func NewFeedback(decision FeedbackPayloadDecision, origin FeedbackPayloadOrigin,
 	}
 	payload.Decision = decision
 	payload.Origin = origin
+	if payload.EventId == nil && payload.Account == nil && payload.UserId == nil {
+		return nil, fmt.Errorf("at least one of eventId, account, userId must be set")
+	}
 	return &Feedback{payload: payload}, nil
 }
 
