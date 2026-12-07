@@ -36,7 +36,7 @@ const (
 	FeedbackPayloadOriginOther FeedbackPayloadOrigin = "other"
 )
 
-// FeedbackPayload Feedback payload to provide to the feedback endpoint
+// FeedbackPayload Feedback payload to provide to the feedback endpoint. At least one of eventId, account and userId is mandatory. The endpoint accepts any combination of the three.
 type FeedbackPayload struct {
 	// The decision that should have been taken for the event or account (mandatory).
 	Decision FeedbackPayloadDecision `json:"decision"`
@@ -48,11 +48,11 @@ type FeedbackPayload struct {
 	Origin FeedbackPayloadOrigin `json:"origin"`
 	// The id that identifies the decision-maker.
 	OriginId *string `json:"originId,omitempty"`
-	// The eventId of the event receiving a feedback. It should match the eventId returned by fraud SDK. This field is incompatible with account or userId but one of them is mandatory.
+	// The eventId of the event receiving a feedback. It should match the eventId returned by fraud SDK. It can be provided alone or combined with account and/or userId.
 	EventId *string `json:"eventId,omitempty"`
-	// The account of the user receiving a feedback. It should match the field account sent in fraud SDK request. This field is incompatible with eventId or userId but one of them is mandatory.
+	// The account of the user receiving a feedback. It should match the field account sent in fraud SDK request. It can be provided alone or combined with eventId and/or userId.
 	Account *string `json:"account,omitempty"`
-	// The userId of the user receiving a feedback. It should match the field userId sent in fraud SDK request. This field is incompatible with eventId or account but one of them is mandatory.
+	// The userId of the user receiving a feedback. It should match the field userId sent in fraud SDK request. It can be provided alone or combined with eventId and/or account.
 	UserId *string `json:"userId,omitempty"`
 }
 

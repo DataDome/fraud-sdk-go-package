@@ -17,10 +17,13 @@ package fraudsdkgo
 type PasswordUpdatePayloadAllOfUser struct {
 	// A unique customer identifier from your system. It has to be the same for all other event sent
 	Id string `json:"id"`
+	// Phone of the user, E.164 format including + and a region code, for example +33978787878. For a reset by SMS, send the phone number that received the code.
+	Phone *string `json:"phone,omitempty"`
 }
 
 func sanitizePasswordUpdatePayloadAllOfUser(v *PasswordUpdatePayloadAllOfUser) {
 	v.Id = truncateValue(PasswordUpdatePayloadAllOfUserId, v.Id)
+	v.Phone = truncatePointerValue(PasswordUpdatePayloadAllOfUserPhone, v.Phone)
 }
 
 

@@ -95,6 +95,7 @@ const (
 	PasswordUpdatePayloadPartnerId ApiFields = "PasswordUpdatePayload.partnerId"
 	PasswordUpdatePayloadEventDate ApiFields = "PasswordUpdatePayload.eventDate"
 	PasswordUpdatePayloadAllOfUserId ApiFields = "PasswordUpdatePayloadAllOfUser.id"
+	PasswordUpdatePayloadAllOfUserPhone ApiFields = "PasswordUpdatePayloadAllOfUser.phone"
 	PayloadAccount ApiFields = "Payload.account"
 	PayloadPartnerId ApiFields = "Payload.partnerId"
 	PayloadEventDate ApiFields = "Payload.eventDate"
@@ -306,6 +307,8 @@ func getTruncationSize(key ApiFields) int {
 		return 64
 	case PasswordUpdatePayloadAllOfUserId:
 		return 320
+	case PasswordUpdatePayloadAllOfUserPhone:
+		return 16
 	case PayloadAccount:
 		return 320
 	case PayloadPartnerId:
